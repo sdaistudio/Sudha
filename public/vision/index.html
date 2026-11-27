@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Why SUD Life is taking Sudha from HR assistant to each employee's trainer, coach and business companion.">
+<title>The Vision · Sudha · SUD Life</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a small multi-page site in the Sudha site's own look (sdaistudio.github.io/Sudha) — ivory ground,
+   navy Fraunces display, Inter text, teal eyebrows, pill buttons, 28px cards. Pages are hash routes;
+   Overview carries the animated chain, Try it is the hands-on page. Single light look, as the source site. */
+:root {
+  --ivory: #f7f3ec;
+  --ivory-deep: #efe8dc;
+  --paper: #fffdf9;
+  --navy: #0f1b3d;
+  --navy-soft: #24305a;
+  --ink: #1b2340;
+  --muted: #5a6078;
+  --line: #ddd5c6;
+  --indigo: #3f45a8;
+  --indigo-soft: #e7e7f6;
+  --teal: #17807a;
+  --teal-soft: #dcefec;
+  --good: #2c7a4b;
+  --good-soft: #e1f0e6;
+  --warn: #a2650c;
+  --warn-soft: #f8ead2;
+  --stage: #dfe2ea;
+  --on-navy: #f7f3ec;
+
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --r-card: 28px; --r-md: 18px; --r-sm: 12px; --pill: 999px;
+  --wrap: 1140px;
+  --shadow: 0 1px 2px rgba(15, 27, 61, .05), 0 12px 32px -12px rgba(15, 27, 61, .18);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ivory); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 400; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: var(--wrap); margin: 0 auto; }
+.paper-band { background: var(--paper); }
+.navy-band { background: var(--navy); color: var(--on-navy); }
+
+.display { font-family: var(--display); letter-spacing: -0.02em; font-weight: 400; line-height: 1.04; color: var(--navy); }
+.display em { font-style: italic; font-weight: 300; color: var(--muted); }
+.d-xl { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+.d-l { font-size: clamp(2.1rem, 4.2vw, 3rem); line-height: 1.08; }
+.d-m { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; }
+.d-s { font-size: 1.3rem; line-height: 1.25; }
+.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+.lead { font-size: 1.08rem; line-height: 1.7; color: var(--muted); max-width: 62ch; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; line-height: 1.55; }
+.note { font-size: .75rem; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .65rem 1.25rem; border-radius: var(--pill); font-size: .92rem; font-weight: 500; cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--navy); text-decoration: none; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+.btn:hover { border-color: var(--navy); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+.btn.primary:hover { background: var(--navy-soft); }
+.btn svg { width: 16px; height: 16px; }
+.btn.sm { min-height: 2.2rem; padding: .4rem .95rem; font-size: .85rem; }
+
+/* ---------- Nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ivory); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--ivory) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--navy); flex: none; }
+.brand .sud { font-size: .68rem; font-weight: 600; letter-spacing: .18em; }
+.brand .sep { width: 1px; height: 14px; background: var(--line); align-self: center; }
+.brand .name { font-family: var(--display); font-size: 1.3rem; }
+.links { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; justify-content: center; }
+.links::-webkit-scrollbar { display: none; }
+.links a { white-space: nowrap; text-decoration: none; color: var(--muted); font-size: .88rem; padding: .45rem .8rem; border-radius: var(--pill); transition: color .2s, background-color .2s; }
+.links a:hover { color: var(--navy); }
+.links a[aria-current="page"] { color: var(--navy); background: var(--ivory-deep); font-weight: 500; }
+.links a.new::after { content: "New"; margin-left: 6px; font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.nav .btn { flex: none; }
+
+/* ---------- Pages ---------- */
+.view { animation: viewIn .45s var(--ease); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-head { padding-block: 72px 40px; display: grid; gap: 14px; }
+.page-head .lead { margin-top: 4px; }
+.section { padding-block: 0 88px; }
+.pager { padding-block: 32px 64px; border-top: 1px solid var(--line); }
+.pager .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pager a { text-decoration: none; color: var(--navy); display: grid; gap: 2px; padding: 14px 20px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--paper); min-width: 220px; transition: border-color .2s; }
+.pager a:hover { border-color: var(--navy); }
+.pager a span { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.pager a b { font-family: var(--display); font-weight: 400; font-size: 1.25rem; }
+.pager a.next { text-align: right; margin-left: auto; }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .7rem; border-radius: var(--pill); }
+.chip.live { background: var(--good-soft); color: var(--good); }
+.chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.chip.prop { background: var(--indigo-soft); color: var(--indigo); }
+.chip.later { background: var(--ivory-deep); color: var(--muted); }
+
+/* ---------- Overview hero ---------- */
+.hero { padding-block: 64px 48px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: center; }
+.hero .copy { display: grid; gap: 22px; min-width: 0; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .aside { border-left: 2px solid var(--teal); padding-left: 16px; color: var(--muted); font-size: .95rem; max-width: 46ch; }
+.portrait { position: relative; justify-self: center; width: min(360px, 100%); }
+.portrait .frame { aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--stage); box-shadow: var(--shadow); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.notif { position: absolute; left: -22%; bottom: 8%; width: 78%; min-width: 230px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; box-shadow: var(--shadow); font-size: .88rem; line-height: 1.5; animation: notifIn .8s .4s var(--ease) both; }
+@keyframes notifIn { from { opacity: 0; transform: translateY(14px); } }
+.notif .who { font-size: .66rem; font-weight: 600; letter-spacing: .16em; color: var(--teal); text-transform: uppercase; margin-bottom: 4px; }
+
+/* ---------- The chain (motion graphic) ---------- */
+.player { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden; }
+.stage { position: relative; padding: 36px 32px 28px; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--line); stroke-width: 2; opacity: .8; transition: stroke .5s, opacity .5s; }
+.wire.on { stroke: var(--indigo); opacity: 1; stroke-dasharray: 6 9; animation: flow 1.1s linear infinite; }
+.wire.on.hot { stroke: var(--teal); }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+
+.chain { position: relative; display: grid; gap: 26px 56px; align-items: center;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(0, .95fr);
+  grid-template-areas: "h1 h2 h3 h4" "env sudha outs end"; }
+.colh { font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); align-self: end; }
+.col-env { grid-area: env; display: grid; gap: 14px; }
+.col-sudha { grid-area: sudha; }
+.col-outs { grid-area: outs; display: grid; gap: 9px; }
+.col-end { grid-area: end; display: grid; gap: 56px; }
+
+.node { position: relative; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--ivory); padding: 14px 16px; transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .4s, background-color .4s, box-shadow .4s; }
+.node .t { font-family: var(--display); font-size: 1.2rem; line-height: 1.2; color: var(--navy); }
+.node .d { font-size: .8rem; line-height: 1.45; color: var(--muted); margin-top: 3px; }
+.tag { display: inline-flex; font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border-radius: var(--pill); padding: .2rem .55rem; margin-top: 8px; transition: opacity .5s; }
+.tag.ok { background: var(--good-soft); color: var(--good); }
+.tag.go { background: var(--warn-soft); color: var(--warn); }
+.node.hot { border-color: var(--warn); background: color-mix(in srgb, var(--warn-soft) 55%, var(--paper)); }
+
+.core { background: var(--paper); border-color: var(--line); padding: 18px; box-shadow: var(--shadow); }
+.core .row { display: flex; align-items: center; gap: 12px; }
+.core img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--stage); flex: none; }
+.core .lbl { font-size: .64rem; font-weight: 600; letter-spacing: .16em; color: var(--teal); text-transform: uppercase; }
+.core .name { font-family: var(--display); font-size: 1.6rem; line-height: 1.05; color: var(--navy); }
+.core .from { font-size: .8rem; color: var(--muted); }
+.core .from s { text-decoration-color: var(--muted); }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.role { background: var(--indigo-soft); border-radius: var(--r-sm); padding: 8px 10px; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.role b { display: block; font-size: .85rem; font-weight: 600; color: var(--indigo); }
+.role span { font-size: .74rem; line-height: 1.35; color: var(--navy-soft); }
+.role.today { background: var(--good-soft); }
+.role.today b { color: var(--good); }
+
+.out { display: flex; align-items: center; gap: 10px; border-radius: var(--pill); padding: 7px 14px 7px 7px; background: var(--ivory); border: 1px solid var(--line); font-size: .86rem; font-weight: 500; color: var(--navy); transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .4s; }
+.out i { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+.out i svg { width: 14px; height: 14px; }
+
+.ex { background: var(--indigo); border-color: var(--indigo); }
+.ex .t, .ex .d { color: var(--ivory); }
+.ex .d { opacity: .85; }
+.cx { background: var(--navy); border-color: var(--navy); }
+.cx .t, .cx .d { color: var(--ivory); }
+.cx .t { font-size: 1.35rem; }
+.cx .d { opacity: .85; }
+.objective { position: absolute; top: -10px; right: 14px; background: var(--teal); color: var(--paper); font-size: .6rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: .2rem .6rem; border-radius: var(--pill); }
+
+.stage.playing [data-s]:not(.reached) { opacity: .14; transform: scale(.97); }
+.stage.playing .wire:not(.on) { opacity: .2; }
+.reached.now { box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 30%, transparent); }
+.out.reached.now { border-color: var(--teal); }
+.cx.pulse { animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--navy) 35%, transparent); } 100% { box-shadow: 0 0 0 20px transparent; } }
+
+.controls { display: flex; align-items: center; gap: 18px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--ivory); flex-wrap: wrap; }
+.capbox { flex: 1 1 320px; min-width: 0; }
+.capbox .n { font-size: .68rem; font-weight: 600; letter-spacing: .14em; color: var(--teal); text-transform: uppercase; }
+.capbox .c { font-family: var(--display); font-size: 1.15rem; line-height: 1.35; color: var(--navy); }
+.dots { display: flex; gap: 6px; }
+.dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--muted); font-size: .75rem; font-weight: 600; cursor: pointer; padding: 0; }
+.dot.done { border-color: var(--indigo); color: var(--indigo); }
+.dot[aria-current="step"] { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+
+/* Overview: page cards */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tile { text-decoration: none; color: var(--ink); padding: 24px; display: grid; gap: 8px; align-content: start; transition: border-color .2s, transform .2s var(--ease); }
+.tile:hover { border-color: var(--navy); transform: translateY(-2px); }
+.tile .k { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.tile .go { font-size: .85rem; font-weight: 500; color: var(--indigo); margin-top: 6px; }
+.tile.feature { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+.tile.feature .display { color: var(--ivory); }
+.tile.feature .k { color: #8fd6cf; }
+.tile.feature .go { color: #c9cbf2; }
+.tile.feature .muted { color: #c4c8d6; }
+
+/* ---------- Why ---------- */
+.logic { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.logic li { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; padding-block: 28px; border-top: 1px solid var(--line); align-items: start; }
+.logic li:last-child { border-bottom: 1px solid var(--line); }
+.logic .num { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--teal); }
+.logic .k { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.logic p { color: var(--muted); }
+.ppt { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ppt span { border-radius: var(--pill); padding: .3rem .8rem; font-size: .82rem; font-weight: 500; }
+.ppt .ok { background: var(--good-soft); color: var(--good); }
+.ppt .go { background: var(--warn-soft); color: var(--warn); }
+
+/* ---------- Sudha next ---------- */
+.shift { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr); gap: 20px; align-items: start; }
+.shift .card { padding: 28px; display: grid; gap: 14px; align-content: start; }
+.today-card { background: var(--ivory-deep); border-color: var(--ivory-deep); }
+ul.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+ul.ticks li { padding-left: 22px; position: relative; font-size: .92rem; line-height: 1.5; color: var(--muted); }
+ul.ticks li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 9px; height: 5px; border-left: 1.6px solid var(--teal); border-bottom: 1.6px solid var(--teal); transform: rotate(-45deg); }
+.rolepick { display: flex; gap: 8px; flex-wrap: wrap; }
+.rolepick button { border: 1px solid var(--line); background: var(--paper); border-radius: var(--pill); padding: .5rem 1rem; font-size: .9rem; cursor: pointer; color: var(--navy); transition: background-color .2s, color .2s, border-color .2s; }
+.rolepick button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.roleview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.roleview .say { background: var(--navy); color: var(--on-navy); border-radius: var(--r-md); padding: 18px 20px; font-size: .95rem; line-height: 1.55; }
+.roleview .say .who { font-size: .64rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8fd6cf; margin-bottom: 6px; }
+.roleview .say .note { color: #c4c8d6; margin-top: 8px; }
+
+/* ---------- Try it ---------- */
+.try { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+.picker { padding: 24px; display: grid; gap: 18px; }
+.scen { display: grid; gap: 8px; }
+.scen button { text-align: left; border: 1px solid var(--line); background: var(--ivory); border-radius: var(--r-md); padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; transition: border-color .2s, background-color .2s; }
+.scen button:hover { border-color: var(--navy); }
+.scen button[aria-pressed="true"] { border-color: var(--navy); background: var(--paper); box-shadow: inset 3px 0 0 var(--teal); }
+.scen b { font-weight: 600; font-size: .92rem; color: var(--navy); }
+.scen span { font-size: .8rem; color: var(--muted); }
+.chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 600px; overflow: hidden; }
+.chat-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.chat-top img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--stage); }
+.chat-top .nm { font-family: var(--display); font-size: 1.15rem; color: var(--navy); line-height: 1.1; }
+.chat-top .st { font-size: .72rem; color: var(--good); }
+.chat-top .btn { margin-left: auto; }
+.log { overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--ivory); }
+.msg { max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: .92rem; line-height: 1.5; animation: msgIn .35s var(--ease); }
+@keyframes msgIn { from { opacity: 0; transform: translateY(6px); } }
+.msg.s { background: var(--paper); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+.msg.me { background: var(--navy); color: var(--ivory); border-bottom-right-radius: 4px; align-self: flex-end; }
+.msg ul { margin: 6px 0 0; padding-left: 18px; }
+.msg .bars { display: grid; gap: 8px; margin-top: 8px; }
+.bar { display: grid; gap: 3px; font-size: .8rem; }
+.bar .tr { height: 6px; border-radius: 6px; background: var(--ivory-deep); overflow: hidden; }
+.bar .tr i { display: block; height: 100%; background: var(--teal); border-radius: 6px; }
+.bar .row { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.typing { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .25; } }
+.opts { display: grid; gap: 6px; margin-top: 8px; }
+.opts button { text-align: left; border: 1px solid var(--line); background: var(--ivory); border-radius: var(--r-sm); padding: 8px 12px; font-size: .86rem; cursor: pointer; color: var(--navy); }
+.opts button:hover:not(:disabled) { border-color: var(--navy); }
+.opts button.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.opts button.wrong { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.opts button:disabled { cursor: default; }
+.replies { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--line); min-height: 62px; align-items: center; }
+.replies .note { width: 100%; }
+
+/* ---------- A day ---------- */
+.day { display: grid; }
+.moment { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding-block: 20px; border-top: 1px solid var(--line); align-items: start; cursor: pointer; }
+.moment:last-child { border-bottom: 1px solid var(--line); }
+.moment .when { font-family: var(--display); font-size: 1.15rem; color: var(--navy); }
+.moment .before, .moment .after { font-size: .95rem; line-height: 1.55; }
+.moment .before { color: var(--muted); }
+.moment .lab { display: block; font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.moment .before .lab { color: var(--muted); }
+.moment .after .lab { color: var(--teal); }
+.daytoggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--pill); padding: 4px; background: var(--paper); margin-bottom: 20px; }
+.daytoggle button { border: 0; background: transparent; border-radius: var(--pill); padding: .45rem 1rem; font-size: .88rem; cursor: pointer; color: var(--muted); }
+.daytoggle button[aria-pressed="true"] { background: var(--navy); color: var(--ivory); }
+.day.only-before .after, .day.only-after .before { opacity: .22; }
+
+/* ---------- Impact ---------- */
+.impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.imp { padding: 24px; display: grid; gap: 10px; align-content: start; }
+.imp .ic { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+.imp .ic svg { width: 20px; height: 20px; }
+.imp p { font-size: .92rem; color: var(--muted); }
+.imp details { border-top: 1px solid var(--line); padding-top: 10px; }
+.imp summary { cursor: pointer; font-size: .85rem; font-weight: 500; color: var(--indigo); list-style: none; }
+.imp summary::-webkit-details-marker { display: none; }
+.imp summary::after { content: " +"; }
+.imp details[open] summary::after { content: " −"; }
+.imp ol { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: .86rem; color: var(--ink); }
+.imp .m { font-size: .8rem; color: var(--muted); margin-top: 8px; }
+.imp .m b { color: var(--navy); font-weight: 600; }
+.chainline { margin-top: 20px; background: var(--navy); color: var(--on-navy); border-radius: var(--r-card); padding: 24px 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--display); font-size: 1.3rem; }
+.chainline span { padding: .25rem .9rem; border-radius: var(--pill); background: rgba(247, 243, 236, .1); }
+.chainline em { font-style: normal; color: #8fd6cf; }
+
+/* ---------- Roadmap ---------- */
+.road { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+.phases { display: grid; gap: 4px; position: relative; }
+.phases button { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid transparent; background: transparent; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.phases button:hover { background: var(--paper); }
+.phases button[aria-selected="true"] { background: var(--paper); border-color: var(--line); box-shadow: var(--shadow); }
+.phases .pt { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.1rem; border: 1.5px solid var(--indigo); color: var(--indigo); background: var(--paper); }
+.phases .live .pt { background: var(--good); border-color: var(--good); color: var(--paper); }
+.phases b { font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: var(--navy); }
+.phase-detail { background: var(--navy); color: var(--on-navy); border-radius: var(--r-card); padding: 32px; display: grid; gap: 18px; }
+.phase-detail .display { color: var(--ivory); }
+.phase-detail .eyebrow { color: #8fd6cf; }
+.pd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.pd-grid h4 { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8fd6cf; margin-bottom: 6px; }
+.pd-grid p { font-size: .9rem; line-height: 1.55; color: #dfe1ea; }
+.pd-steps { display: flex; gap: 6px; }
+.pd-steps i { flex: 1; height: 4px; border-radius: 4px; background: rgba(247, 243, 236, .15); }
+.pd-steps i.on { background: #8fd6cf; }
+.principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+.principles div { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+.principles p { font-size: .9rem; color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.foot { padding-block: 64px; }
+.foot .wrap { display: grid; gap: 16px; }
+.foot .display { color: var(--ivory); }
+.foot .display em { color: #b9bed0; }
+.foot .note { color: #b9bed0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .chain { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h1" "env" "h2" "sudha" "h3" "outs" "h4" "end"; gap: 14px; }
+  .colh { margin-top: 16px; }
+  .col-env { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .col-env .node .d { display: none; }
+  .col-outs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-end { gap: 36px; }
+  .shift, .try, .road, .roleview { grid-template-columns: minmax(0, 1fr); }
+  .chat { height: 540px; }
+  .tiles, .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav .btn { display: none; }
+  .links { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .portrait { width: 260px; }
+  .notif { left: -14%; width: 100%; }
+  .page-head { padding-block: 48px 28px; }
+  .stage { padding: 24px 16px 20px; }
+  .col-env .node { padding: 10px; }
+  .col-env .node .t { font-size: 1rem; }
+  .col-outs { grid-template-columns: minmax(0, 1fr); }
+  .controls { padding: 14px 16px; }
+  .tiles, .impact, .principles, .pd-grid { grid-template-columns: minmax(0, 1fr); }
+  .logic li { grid-template-columns: 44px minmax(0, 1fr); }
+  .logic li > :last-child { grid-column: 2; }
+  .moment { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .brand .sud, .brand .sep { display: none; }
+  .nav .wrap { gap: 12px; }
+  .pager a { min-width: 0; flex: 1 1 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .view, .notif, .msg, .wire.on, .cx.pulse, .typing i { animation: none; }
+  .node, .out, .role, .wire { transition: none; }
+}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<nav class="nav band" aria-label="Pages">
+  <div class="wrap">
+    <a class="brand" href="../" title="Back to the Sudha site"><span class="sud">SUD LIFE</span><span class="sep"></span><span class="name">Sudha</span></a>
+    <div class="links" id="links">
+      <a href="#overview">Overview</a>
+      <a href="#why">Why</a>
+      <a href="#next-level">Sudha next</a>
+      <a href="#try" class="new">Try it</a>
+      <a href="#day">A day</a>
+      <a href="#impact">Impact</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+    <a class="btn primary sm" href="#try">Talk to the new Sudha</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= OVERVIEW ================= -->
+<div class="view" data-view="overview">
+  <section class="band hero">
+    <div class="wrap">
+      <div class="copy">
+        <div class="eyebrow">SUD Life · From HR assistant to business companion</div>
+        <h1 class="display d-xl">Better customer experience. <em>It starts with our people.</em></h1>
+        <p class="lead">Our objective is one thing: enhance customer experience. The part we can shape directly is the experience of our employees. Sudha, today our HR assistant, becomes every employee's trainer, coach and business companion.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#try">Try the new Sudha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#flow" id="see-flow">See the idea in one flow</a>
+        </div>
+        <p class="aside">Sudha helps each employee learn, grow and act with confidence, so every customer meets someone who is ready.</p>
+      </div>
+      <div class="portrait">
+        <div class="frame"><img src="assets/sudha.jpg" alt="Sudha, SUD Life's AI companion"></div>
+        <div class="notif"><div class="who">08:55 · Sudha</div>Good morning, Kavya. You're three policies from your monthly goal. Want a two-minute refresher before your 11:00 meeting?<div class="note" style="margin-top:4px">Illustrative · synthetic data</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section" id="flow">
+    <div class="wrap">
+      <div style="display:grid; gap:12px; margin-bottom: 28px;">
+        <div class="eyebrow">The idea in one flow</div>
+        <h2 class="display d-l">From the environment we control <em>to the customer we serve.</em></h2>
+      </div>
+      <div class="player">
+        <div class="stage" id="stage">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div class="chain">
+            <div class="colh" style="grid-area: h1">Employee environment</div>
+            <div class="colh" style="grid-area: h2">Our lever</div>
+            <div class="colh" style="grid-area: h3">What it changes</div>
+            <div class="colh" style="grid-area: h4">Where it lands</div>
+
+            <div class="col-env">
+              <div class="node" id="n-people" data-s="3"><div class="t">People</div><div class="d">Managers, teams, support</div><div class="tag ok" data-s="4">In place</div></div>
+              <div class="node" id="n-process" data-s="3"><div class="t">Process</div><div class="d">How work, learning and reviews happen</div><div class="tag go" data-s="4">Improve</div></div>
+              <div class="node" id="n-tech" data-s="3"><div class="t">Technology</div><div class="d">The tools an employee uses daily</div><div class="tag go" data-s="4">Improve</div></div>
+            </div>
+
+            <div class="col-sudha">
+              <div class="node core" id="n-sudha" data-s="5">
+                <div class="row">
+                  <img src="assets/sudha.jpg" alt="">
+                  <div><div class="lbl">SUD Life</div><div class="name">Sudha</div><div class="from"><s>HR assistant</s> → business companion</div></div>
+                </div>
+                <div class="roles">
+                  <div class="role today" data-s="5"><b>HR guide</b><span>Policies · live today</span></div>
+                  <div class="role" data-s="6"><b>Trainer</b><span>Products and soft skills</span></div>
+                  <div class="role" data-s="6"><b>Coach</b><span>Performance and career path</span></div>
+                  <div class="role" data-s="6"><b>Companion</b><span>Daily business insight</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-outs" id="outs">
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></i>Better everyday experience</div>
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg></i>Lower attrition</div>
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg></i>Higher engagement</div>
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></i>More transparency</div>
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Higher productivity</div>
+              <div class="out" data-s="7"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></i>Skill gaps found and closed</div>
+            </div>
+
+            <div class="col-end">
+              <div class="node ex" id="n-ex" data-s="2"><div class="t">Employee experience</div><div class="d">The part we can directly shape</div></div>
+              <div class="node cx" id="n-cx" data-s="1"><span class="objective">Objective</span><div class="t">Customer experience</div><div class="d">Delivered by our employees</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><span>Play</span></button>
+          <div class="capbox" aria-live="polite"><div class="n" id="cap-n"></div><div class="c" id="cap-c"></div></div>
+          <div class="dots" id="dots" role="group" aria-label="Steps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band section">
+    <div class="wrap">
+      <div style="display:grid; gap:12px; margin-bottom: 28px;">
+        <div class="eyebrow">Explore the proposal</div>
+        <h2 class="display d-l">Six pages, <em>one idea.</em></h2>
+      </div>
+      <div class="tiles">
+        <a class="card tile" href="#why"><span class="k">Why</span><span class="display d-s">Four links from our objective to Sudha</span><span class="muted small">Customer → employee → environment → our lever.</span><span class="go">Read the reasoning →</span></a>
+        <a class="card tile" href="#next-level"><span class="k">Sudha next</span><span class="display d-s">Trainer, coach and business companion</span><span class="muted small">What Sudha does today, and the three roles she grows into.</span><span class="go">Meet the roles →</span></a>
+        <a class="card tile feature" href="#try"><span class="k">Try it · new</span><span class="display d-s">Talk to the new Sudha</span><span class="muted small">Pick a role and a moment, and watch the conversation. Take a quiz yourself.</span><span class="go">Open the demo →</span></a>
+        <a class="card tile" href="#day"><span class="k">A day</span><span class="display d-s">What Sudha takes care of</span><span class="muted small">Six moments in a Sales Officer's day, before and with Sudha.</span><span class="go">Walk through the day →</span></a>
+        <a class="card tile" href="#impact"><span class="k">Impact</span><span class="display d-s">Six outcomes and how we'd measure them</span><span class="muted small">Experience, attrition, engagement, transparency, productivity, skills.</span><span class="go">See the impact →</span></a>
+        <a class="card tile" href="#roadmap"><span class="k">Roadmap</span><span class="display d-s">Five phases, each built on the last</span><span class="muted small">From today's HR assistant to every employee on every channel.</span><span class="go">See the roadmap →</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WHY ================= -->
+<div class="view" data-view="why" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Why we are doing it</div>
+    <h1 class="display d-l">Four links from our objective <em>to Sudha.</em></h1>
+    <p class="lead">Each link is the reason for the next. Sudha sits where we have the most room to improve.</p>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <ol class="logic">
+      <li><span class="num">1</span><div><div class="k">The objective</div><h2 class="display d-m">Enhance customer experience</h2></div><p>Everything in this proposal serves this one outcome. Each customer should feel understood, well advised and looked after.</p></li>
+      <li><span class="num">2</span><div><div class="k">Who delivers it</div><h2 class="display d-m">Employees create the customer's experience</h2></div><p>Customers meet SUD Life through our people. Employee experience is the segment we can control right now, and the one customers feel first.</p></li>
+      <li><span class="num">3</span><div><div class="k">What shapes it</div><h2 class="display d-m">An employee's environment</h2></div><div><p>How an employee feels at work comes from three things around them.</p><div class="ppt"><span class="ok">People · in place</span><span class="go">Process · improve</span><span class="go">Technology · improve</span></div></div></li>
+      <li><span class="num">4</span><div><div class="k">Our lever</div><h2 class="display d-m">Process and technology, through Sudha</h2></div><p>Our people are in place. Sudha brings better process and technology to every employee, in one conversation they already use for HR questions.</p></li>
+    </ol>
+  </div></section>
+</div>
+
+<!-- ================= SUDHA NEXT ================= -->
+<div class="view" data-view="next-level" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Taking Sudha to the next level</div>
+    <h1 class="display d-l">From answering HR questions <em>to working beside each employee.</em></h1>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <div class="shift">
+      <div class="card today-card">
+        <span class="chip live" style="justify-self:start">Live today</span>
+        <h2 class="display d-m">Sudha, SUD HR assistant</h2>
+        <p class="muted small">Employees ask Sudha about SUD's policies and get clear answers.</p>
+        <ul class="ticks"><li>Leave, attendance and reimbursement rules</li><li>HR policies in plain language</li><li>Answers any time, without a ticket</li></ul>
+      </div>
+      <div class="card">
+        <span class="chip prop" style="justify-self:start">Proposed next</span>
+        <h2 class="display d-m">Sudha, each employee's business companion</h2>
+        <div class="rolepick" role="tablist" id="rolepick"></div>
+        <div class="roleview" id="roleview" role="tabpanel"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= TRY IT ================= -->
+<div class="view" data-view="try" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Try it · scripted demo</div>
+    <h1 class="display d-l">Talk to the new Sudha.</h1>
+    <p class="lead">Pick a role, then a moment. Each conversation plays out the way Sudha would handle it. Some ask you to answer. Everything here is scripted and uses synthetic data.</p>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <div class="try">
+      <div class="card picker">
+        <div><div class="eyebrow" style="margin-bottom:10px">1 · Choose a role</div><div class="rolepick" id="trypick" role="tablist"></div></div>
+        <div><div class="eyebrow" style="margin-bottom:10px">2 · Choose a moment</div><div class="scen" id="scen"></div></div>
+      </div>
+      <div class="card chat">
+        <div class="chat-top"><img src="assets/sudha.jpg" alt=""><div><div class="nm">Sudha</div><div class="st">● Available</div></div><button class="btn sm" id="replay" type="button">Replay</button></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="replies" id="replies"></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= A DAY ================= -->
+<div class="view" data-view="day" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Impact on everyday life</div>
+    <h1 class="display d-l">What Sudha takes care of <em>in an employee's day.</em></h1>
+    <p class="lead">A Sales Officer's day, before and with Sudha. The work stays the same. The searching, waiting and guessing go away.</p>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <div class="daytoggle" role="group" aria-label="Compare">
+      <button type="button" data-mode="both" aria-pressed="true">Side by side</button>
+      <button type="button" data-mode="before" aria-pressed="false">Today</button>
+      <button type="button" data-mode="after" aria-pressed="false">With Sudha</button>
+    </div>
+    <div class="day" id="daylist">
+      <div class="moment"><span class="when">09:00</span><p class="before"><span class="lab">Today</span>Opens several MIS emails to work out where the month stands.</p><p class="after"><span class="lab">With Sudha</span>One brief: progress to goal, branches due a visit, the one thing to do first.</p></div>
+      <div class="moment"><span class="when">Before a meeting</span><p class="before"><span class="lab">Today</span>Hunts for the product brochure, or calls a colleague.</p><p class="after"><span class="lab">With Sudha</span>A two-minute refresher on that plan, with the questions customers usually ask.</p></div>
+      <div class="moment"><span class="when">After a lost lead</span><p class="before"><span class="lab">Today</span>Moves on, and the same objection loses the next lead too.</p><p class="after"><span class="lab">With Sudha</span>A short role-play on that objection, practised in private.</p></div>
+      <div class="moment"><span class="when">Any time</span><p class="before"><span class="lab">Today</span>Raises an HR ticket and waits for an answer on leave or claims.</p><p class="after"><span class="lab">With Sudha</span>An instant policy answer, as Sudha already gives today.</p></div>
+      <div class="moment"><span class="when">Monthly review</span><p class="before"><span class="lab">Today</span>Numbers are pulled together on the morning of the review.</p><p class="after"><span class="lab">With Sudha</span>The pre-read is ready, and commitments are tracked until the next review.</p></div>
+      <div class="moment"><span class="when">Every quarter</span><p class="before"><span class="lab">Today</span>Not sure what the next role needs, or how far away it is.</p><p class="after"><span class="lab">With Sudha</span>A clear career path: skills still to build, milestones done, the next step.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= IMPACT ================= -->
+<div class="view" data-view="impact" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Where it helps</div>
+    <h1 class="display d-l">Six outcomes <em>beyond a better employee experience.</em></h1>
+    <p class="lead">Each outcome comes from something specific Sudha does. Open a card to see how. The measures are what we propose to track against a baseline taken before launch; no results are claimed.</p>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <div class="impact">
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h2 class="display d-s">Enhancing experience</h2><p>Less time searching for answers and numbers, more time with customers.</p><details><summary>How it works</summary><ol><li>Sudha answers HR and product questions instantly</li><li>The morning brief replaces MIS emails</li><li>Time saved goes back to customers</li></ol><div class="m"><b>Measure:</b> employee satisfaction; weekly active users</div></details></div>
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div><h2 class="display d-s">Controlling attrition</h2><p>People stay where they can see a future. A visible path and steady coaching give them one.</p><details><summary>How it works</summary><ol><li>Every employee sees their career path</li><li>Sudha tracks milestones and celebrates them</li><li>Early signs of disengagement surface sooner</li></ol><div class="m"><b>Measure:</b> 12-month attrition; regretted exits</div></details></div>
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg></div><h2 class="display d-s">Increasing engagement</h2><p>Daily nudges, recognition and learning that fits the day keep people involved.</p><details><summary>How it works</summary><ol><li>Short lessons arrive at quiet moments</li><li>Recognition gets the same space as gaps</li><li>Progress is visible every week</li></ol><div class="m"><b>Measure:</b> engagement survey; lessons completed</div></details></div>
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><h2 class="display d-s">Bringing transparency</h2><p>Everyone sees the same numbers, definitions and criteria for the next role.</p><details><summary>How it works</summary><ol><li>One definition for every metric</li><li>Promotion criteria written down and visible</li><li>Each person sees their own standing, any time</li></ol><div class="m"><b>Measure:</b> MIS emails retired; "I know what's expected of me" score</div></details></div>
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h2 class="display d-s">Increasing productivity</h2><p>Ready answers, ready pre-reads and a clear first action turn saved time into selling time.</p><details><summary>How it works</summary><ol><li>A clear first action each morning</li><li>Review pre-reads prepared automatically</li><li>Fewer HR tickets and follow-up calls</li></ol><div class="m"><b>Measure:</b> proposals and issuance per employee; tickets avoided</div></details></div>
+      <div class="card imp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h2 class="display d-s">Finding and closing skill gaps</h2><p>Quiz results and outcomes show each person's gaps; Sudha assigns what closes them.</p><details><summary>How it works</summary><ol><li>Quizzes and role-plays reveal the gap</li><li>Sudha assigns the lesson or practice</li><li>The gap is re-checked a few weeks later</li></ol><div class="m"><b>Measure:</b> gaps found vs closed; certification rates</div></details></div>
+    </div>
+    <div class="chainline"><span>Six outcomes</span><em>→</em><span>Employee experience</span><em>→</em><span>Customer experience</span></div>
+  </div></section>
+</div>
+
+<!-- ================= ROADMAP ================= -->
+<div class="view" data-view="roadmap" hidden>
+  <header class="band page-head"><div class="wrap" style="display:grid; gap:14px">
+    <div class="eyebrow">Further roadmap</div>
+    <h1 class="display d-l">Five phases, <em>each one built on the last.</em></h1>
+    <p class="lead">A proposed sequence. Each phase starts as a pilot in a few zones and extends once it proves useful. Select a phase. Dates are to be agreed.</p>
+  </div></header>
+  <section class="band section"><div class="wrap">
+    <div class="road">
+      <div class="phases" id="phases" role="tablist" aria-label="Phases"></div>
+      <div class="phase-detail" id="phase-detail" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <div class="principles">
+      <div><div class="eyebrow">Principle</div><h3 class="display d-s">Private by default</h3><p>Coaching and practice belong to the employee. Managers see progress, not every mistake.</p></div>
+      <div><div class="eyebrow">Principle</div><h3 class="display d-s">Only data we already have</h3><p>No new forms or reports for employees to fill in.</p></div>
+      <div><div class="eyebrow">Principle</div><h3 class="display d-s">Within your span</h3><p>Everyone sees only the numbers their role entitles them to.</p></div>
+      <div><div class="eyebrow">Principle</div><h3 class="display d-s">Recognition alongside gaps</h3><p>What's going well gets the same space as what needs work.</p></div>
+    </div>
+  </div></section>
+</div>
+
+</main>
+
+<nav class="band pager" aria-label="Previous and next page"><div class="wrap" id="pager"></div></nav>
+
+<footer class="band navy-band foot"><div class="wrap">
+  <p class="display d-l">Better process and technology for our people. <em>A better experience for our customers.</em></p>
+  <p class="note">Concept note for discussion · SUD Life · November 2026. Examples are illustrative and use synthetic data; outcomes are intended measures, not results.</p>
+</div></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ================= Router ================= */
+  const PAGES = [
+    ["overview", "Overview"], ["why", "Why"], ["next-level", "Sudha next"], ["try", "Try it"],
+    ["day", "A day"], ["impact", "Impact"], ["roadmap", "Roadmap"],
+  ];
+  const views = [...document.querySelectorAll("[data-view]")];
+  let current = null;
+  function route() {
+    const h = location.hash.slice(1);
+    // In-page anchor on the overview (e.g. #flow): show overview and scroll to it.
+    const anchor = h && !PAGES.some(([id]) => id === h) && document.getElementById(h);
+    const id = PAGES.some(([p]) => p === h) ? h : "overview";
+    if (id !== current) {
+      views.forEach((v) => (v.hidden = v.dataset.view !== id));
+      document.querySelectorAll("#links a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + id ? "page" : "false"));
+      const i = PAGES.findIndex(([p]) => p === id);
+      const prev = PAGES[i - 1], next = PAGES[i + 1];
+      $("pager").innerHTML =
+        (prev ? `<a href="#${prev[0]}"><span>← Previous</span><b>${prev[1]}</b></a>` : "") +
+        (next ? `<a class="next" href="#${next[0]}"><span>Next →</span><b>${next[1]}</b></a>` : "");
+      current = id;
+      if (!anchor) window.scrollTo({ top: 0, behavior: "instant" });
+      onShow(id);
+    }
+    if (anchor) anchor.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ================= The chain ================= */
+  const STEPS = [
+    ["Step 1 · The objective", "Our objective is one thing: a better customer experience."],
+    ["Step 2 · Who delivers it", "Customers experience SUD Life through our employees. Their experience is the part we can shape."],
+    ["Step 3 · What shapes it", "An employee's experience comes from their environment: people, process and technology."],
+    ["Step 4 · Where we act", "Our people are in place. The room to improve is in process and technology."],
+    ["Step 5 · Sudha today", "Sudha already answers HR policy questions for every employee."],
+    ["Step 6 · Sudha next", "Next she becomes each employee's business companion: trainer, coach and daily guide."],
+    ["Step 7 · The impact", "That drives six outcomes, which lift employee experience, which customers feel."],
+  ];
+  const REST = ["The whole picture", "Sudha improves process and technology, which lifts employee experience, which customers feel."];
+  const STEP_MS = 3800;
+  const stage = $("stage"), svg = $("wires");
+  const outs = [...document.querySelectorAll("#outs .out")];
+  const WIRES = [
+    ["n-ex", "n-cx", 2, true], ["n-process", "n-sudha", 4, true], ["n-tech", "n-sudha", 4, true],
+    ...outs.map((o) => ["n-sudha", o, 7]), ...outs.map((o) => [o, "n-ex", 7]),
+  ];
+  const el = (x) => (typeof x === "string" ? $(x) : x);
+
+  function draw() {
+    const box = stage.getBoundingClientRect();
+    if (!box.width) return;
+    svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+    svg.innerHTML = "";
+    const stacked = matchMedia("(max-width: 1000px)").matches;
+    // Stacked layout: outcomes sit in one column, so one wire in and one out reads cleaner than twelve.
+    const list = stacked
+      ? WIRES.filter(([a, b]) => (!(a instanceof Element) && !(b instanceof Element)) || b === outs[0] || a === outs[outs.length - 1])
+      : WIRES;
+    for (const [a, b, s, hot] of list) {
+      const A = el(a).getBoundingClientRect(), B = el(b).getBoundingClientRect();
+      let d;
+      if (B.left >= A.right - 4) {
+        const x1 = A.right - box.left, y1 = A.top + A.height / 2 - box.top, x2 = B.left - box.left, y2 = B.top + B.height / 2 - box.top, k = (x2 - x1) / 2;
+        d = `M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`;
+      } else {
+        const x1 = A.left + A.width / 2 - box.left, y1 = A.bottom - box.top, x2 = B.left + B.width / 2 - box.left, y2 = B.top - box.top, k = Math.max(16, (y2 - y1) / 2);
+        d = `M${x1},${y1} C${x1},${y1 + k} ${x2},${y2 - k} ${x2},${y2}`;
+      }
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", "wire" + (hot ? " hot-wire" : ""));
+      p.dataset.s = s;
+      svg.appendChild(p);
+    }
+    paint();
+  }
+  let step = STEPS.length, playing = false, timer = null;
+  function paint() {
+    const active = playing || step < STEPS.length;
+    stage.classList.toggle("playing", active);
+    stage.querySelectorAll("[data-s]").forEach((n) => {
+      const s = +n.dataset.s, r = s <= step;
+      if (n.tagName === "path") { n.classList.toggle("on", r); n.classList.toggle("hot", r && n.classList.contains("hot-wire")); }
+      else { n.classList.toggle("reached", r); n.classList.toggle("now", active && s === step); }
+    });
+    $("n-process").classList.toggle("hot", step >= 4);
+    $("n-tech").classList.toggle("hot", step >= 4);
+    $("n-cx").classList.toggle("pulse", !active && !reduce);
+    outs.forEach((o, i) => (o.style.transitionDelay = step === 7 && playing ? `${i * 120}ms` : "0ms"));
+    const [n, c] = active ? STEPS[step - 1] : REST;
+    $("cap-n").textContent = n; $("cap-c").textContent = c;
+    document.querySelectorAll(".dot").forEach((d, i) => {
+      d.setAttribute("aria-current", active && i + 1 === step ? "step" : "false");
+      d.classList.toggle("done", i + 1 < step || !active);
+    });
+    const b = $("play");
+    b.querySelector("span").textContent = playing ? "Pause" : active ? "Play" : "Replay";
+    b.setAttribute("aria-label", playing ? "Pause the flow" : "Play the flow");
+    b.querySelector("svg").innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4l13 8-13 8z"/>';
+  }
+  function tick() {
+    if (step >= STEPS.length) return stop();
+    step += 1; paint();
+    timer = setTimeout(tick, STEP_MS);
+  }
+  function play() { if (step >= STEPS.length) step = 0; playing = true; clearTimeout(timer); tick(); }
+  function stop() { playing = false; clearTimeout(timer); paint(); }
+  $("play").addEventListener("click", () => (playing ? stop() : play()));
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dot"; b.textContent = i + 1; b.setAttribute("aria-label", s[0]);
+    b.addEventListener("click", () => { stop(); step = i + 1; paint(); });
+    $("dots").appendChild(b);
+  });
+  new ResizeObserver(draw).observe(stage);
+  let autoplayed = false;
+  const io = "IntersectionObserver" in window && !reduce
+    ? new IntersectionObserver((es) => { if (!autoplayed && es.some((e) => e.isIntersecting)) { autoplayed = true; setTimeout(play, 600); } }, { threshold: 0.45 })
+    : null;
+  if (io) io.observe(stage);
+
+  /* ================= Sudha next: roles ================= */
+  const ROLES = [
+    { id: "trainer", name: "Trainer", tag: "Proposed",
+      does: ["Upskills on every SUD Life product: features, fit and common objections", "Builds soft skills: needs-based selling, listening, follow-up", "Short lessons, quizzes and role-play practice, when there's time"],
+      say: "You're presenting a savings plan at 11:00. Three quick questions to warm up? It takes two minutes." },
+    { id: "coach", name: "Coach", tag: "Proposed",
+      does: ["Shows where performance stands and the next best action", "Lays out a career path: what the next role asks for", "Tracks progress toward the next milestone, and marks it when reached"],
+      say: "Your conversion is up two points this month. Two more product certifications and you meet the criteria for the next role." },
+    { id: "companion", name: "Business companion", tag: "Proposed",
+      does: ["A daily brief: what needs attention and where you stand", "Ask about your numbers in plain language", "Review preparation and follow-up on commitments"],
+      say: "Good morning. Six branches need a visit this week; the longest gap is nine days." },
+    { id: "hr", name: "HR guide", tag: "Live today",
+      does: ["Everything Sudha does today, kept and extended", "Policy answers inside the same conversation as the work"],
+      say: "Yes, you can carry forward unused leave. Here's how it works for your grade." },
+  ];
+  function renderRoles(id) {
+    $("rolepick").innerHTML = ROLES.map((r) => `<button type="button" role="tab" aria-selected="${r.id === id}" data-r="${r.id}">${r.name}</button>`).join("");
+    const r = ROLES.find((x) => x.id === id);
+    $("roleview").innerHTML = `<div style="display:grid; gap:12px"><span class="chip ${r.id === "hr" ? "live" : "prop"}" style="justify-self:start">${r.tag}</span><ul class="ticks">${r.does.map((d) => `<li>${d}</li>`).join("")}</ul><a class="btn sm" style="justify-self:start" href="#try" data-try="${r.id}">Try this role →</a></div>
+      <div class="say"><div class="who">Sudha · as ${r.name.toLowerCase()}</div>${r.say}<div class="note">Illustrative</div></div>`;
+  }
+  $("rolepick").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (b) renderRoles(b.dataset.r); });
+  $("roleview").addEventListener("click", (e) => { const a = e.target.closest("[data-try]"); if (a) { tryRole = a.dataset.try; tryIdx = 0; } });
+  renderRoles("trainer");
+
+  /* ================= Try it ================= */
+  // Message kinds: s (Sudha), me (employee), bars (progress card), quiz (clickable), choice (reply chips that branch).
+  const SCEN = {
+    trainer: [
+      { t: "Refresher before a meeting", d: "Two minutes on the plan you're about to present", m: [
+        ["s", "Good morning, Kavya. You're meeting Mr. Shah at 11:00 about a savings plan. Want a two-minute refresher?"],
+        ["me", "Yes, quickly."],
+        ["s", "Three things to cover:<ul><li><b>Who it suits:</b> customers saving for a fixed goal, like a child's education</li><li><b>Ask first:</b> what is the goal, and when is the money needed?</li><li><b>Likely question:</b> “What if I stop paying?” Check the surrender terms in the brochure before you answer.</li></ul>"],
+        ["s", "Want to test yourself before you go?"],
+        ["quiz", "A customer says “I'll think about it.” What's the best next step?", [
+          ["Send the brochure and wait for them to call", false],
+          ["Ask what they'd like to think over, and agree a follow-up date", true],
+          ["Offer a discount to close today", false]],
+          "Right. Asking what they want to think over surfaces the real concern, and a fixed date keeps the conversation alive.",
+          "Not quite. The best step is to ask what they'd like to think over and agree a follow-up date. It surfaces the real concern."],
+      ] },
+      { t: "Practise an objection", d: "A private role-play after a lost lead", m: [
+        ["s", "Yesterday's lead said they already have insurance through their bank. Want to practise that objection? I'll play the customer."],
+        ["me", "Let's do it."],
+        ["s", "<i>“I already have a policy through my bank account. Why do I need another?”</i>"],
+        ["choice", "How would you reply?", [
+          ["“Ours is better than the bank's.”", "That can sound dismissive. Try starting with their cover: “That's a good start. May I ask how much cover it gives your family, and for how long?” It invites them to see the gap themselves."],
+          ["“That's a good start. How much cover does it give your family, and for how long?”", "Well done. You respected what they have and opened a needs conversation. Next time, follow up with what their family would need each year."]]],
+      ] },
+      { t: "Weekly product quiz", d: "Check one skill in a minute", m: [
+        ["s", "Your weekly check-in. One question on needs-based selling."],
+        ["quiz", "What should you learn first in a new customer conversation?", [
+          ["Their budget for the premium", false],
+          ["Their goals and who depends on them", true],
+          ["Which plan they saw in an advert", false]],
+          "Correct. Goals and dependants come first; the right plan and budget follow from them.",
+          "Not quite. Start with their goals and who depends on them. The plan and the budget follow from that."],
+      ] },
+    ],
+    coach: [
+      { t: "Monthly performance check", d: "Where you stand, and one thing to do", m: [
+        ["s", "Here's your month so far (synthetic data):"],
+        ["bars", [["Monthly goal", 72, "72%"], ["Month elapsed", 70, "21 of 30 days"], ["Conversion", 56, "14% (target 25%)"]]],
+        ["s", "You're on pace. Conversion is your lever: you meet plenty of customers, but fewer convert. A 10-minute practice on closing questions could help."],
+        ["choice", "What would you like to do?", [
+          ["Start the practice", "Great. I've added a 10-minute closing-questions practice to your day. It's private: only your progress is shared, not your answers."],
+          ["Remind me tomorrow", "Done. I'll remind you tomorrow at 9:30, before your first meeting."]]],
+      ] },
+      { t: "My career path", d: "What the next role needs", m: [
+        ["me", "What do I need for the next role?"],
+        ["s", "For the next role in your track, here's where you stand (illustrative criteria):"],
+        ["bars", [["Tenure: 18 months", 100, "Done"], ["Goal met: 2 quarters", 50, "1 of 2"], ["Product certifications", 67, "4 of 6"], ["Coaching module", 0, "Not started"]]],
+        ["s", "Your next milestone is the two remaining certifications. Want me to plan them over the next four weeks?"],
+        ["choice", "", [["Yes, plan them", "Planned: one certification in week 2, one in week 4, with short lessons in between. I'll tell you when you reach the milestone."], ["Not now", "No problem. Your path is saved; ask me any time."]]],
+      ] },
+    ],
+    companion: [
+      { t: "09:00 morning brief", d: "The day's priorities in one message", m: [
+        ["s", "Good morning, Kavya. Three things for today:<ul><li>You're 3 policies from your monthly goal</li><li>BOI Riverside Main hasn't had a visit in 9 days</li><li>Two follow-ups are due: Mr. Shah (11:00) and Ms. Rao (16:00)</li></ul>"],
+        ["choice", "", [["Plan my day", "Suggested order: Riverside Main at 10:00, Mr. Shah at 11:00, calls after lunch, Ms. Rao at 16:00. Added to your calendar draft."], ["Show my numbers", "Month to date: 9 policies, ₹4.2 lakh premium, 14% conversion. All synthetic for this demo."]]],
+      ] },
+      { t: "Ask about my numbers", d: "A plain-language question", m: [
+        ["me", "Why is my conversion lower this month?"],
+        ["s", "You met 20% more new customers than last month, but more of them were first meetings. First meetings convert at about half the rate of follow-ups for you."],
+        ["s", "So the drop is mostly mix, not skill. Booking follow-ups within a week is the quickest win."],
+      ] },
+    ],
+    hr: [
+      { t: "Leave balance", d: "What Sudha does today", m: [
+        ["me", "How many casual leaves do I have left?"],
+        ["s", "You have 4 casual leaves left this year (synthetic). Want me to show how to apply for one?"],
+        ["choice", "", [["Yes, show me", "Open the HR portal, choose Leave, then Casual leave, and pick your dates. Your manager gets the request automatically."], ["No, thanks", "Okay. Ask me any time."]]],
+      ] },
+      { t: "Reimbursement", d: "A policy question, answered", m: [
+        ["me", "How do I claim travel for a branch visit?"],
+        ["s", "Submit it in the expense module within the claim window, with the visit logged on the same day. I can check the exact limits for your grade in the policy document."],
+      ] },
+    ],
+  };
+  let tryRole = "trainer", tryIdx = 0, runId = 0;
+  function renderTryPick() {
+    $("trypick").innerHTML = ROLES.map((r) => `<button type="button" role="tab" aria-selected="${r.id === tryRole}" data-r="${r.id}">${r.name}</button>`).join("");
+    $("scen").innerHTML = SCEN[tryRole].map((s, i) => `<button type="button" aria-pressed="${i === tryIdx}" data-i="${i}"><b>${s.t}</b><span>${s.d}</span></button>`).join("");
+  }
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+  const log = () => $("log");
+  function add(html, cls) {
+    const d = document.createElement("div");
+    d.className = "msg " + cls; d.innerHTML = html;
+    log().appendChild(d); log().scrollTop = log().scrollHeight;
+    return d;
+  }
+  async function typing(id, ms = 800) {
+    const t = document.createElement("div");
+    t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+    log().appendChild(t); log().scrollTop = log().scrollHeight;
+    await wait(ms); t.remove();
+    return id === runId;
+  }
+  async function run() {
+    const id = ++runId;
+    log().innerHTML = ""; $("replies").innerHTML = "";
+    for (const msg of SCEN[tryRole][tryIdx].m) {
+      const [kind] = msg;
+      if (kind === "me") { await wait(500); if (id !== runId) return; add(msg[1], "me"); continue; }
+      if (!(await typing(id))) return;
+      if (kind === "s") add(msg[1], "s");
+      if (kind === "bars") add(msg[1].map(([l, v, txt]) => `<div class="bar"><div class="row"><span>${l}</span><b>${txt}</b></div><div class="tr"><i style="width:${v}%"></i></div></div>`).join(""), "s").classList.add("barsmsg");
+      if (kind === "quiz") {
+        const [, q, opts, ok, no] = msg;
+        const box = add(`<b>${q}</b><div class="opts">${opts.map(([o], i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div>`, "s");
+        $("replies").innerHTML = `<span class="note">Tap an answer in the chat.</span>`;
+        const pick = await new Promise((res) => box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) res(+b.dataset.i); }));
+        if (id !== runId) return;
+        box.querySelectorAll("button").forEach((b, i) => { b.disabled = true; if (opts[i][1]) b.classList.add("right"); else if (i === pick) b.classList.add("wrong"); });
+        add(esc(opts[pick][0]), "me");
+        $("replies").innerHTML = "";
+        if (!(await typing(id))) return;
+        add(opts[pick][1] ? ok : no, "s");
+      }
+      if (kind === "choice") {
+        const [, q, opts] = msg;
+        if (q) add(q, "s");
+        $("replies").innerHTML = opts.map(([o], i) => `<button type="button" class="btn sm" data-i="${i}">${o}</button>`).join("");
+        const pick = await new Promise((res) => $("replies").onclick = (e) => { const b = e.target.closest("button"); if (b) res(+b.dataset.i); });
+        if (id !== runId) return;
+        $("replies").innerHTML = "";
+        add(esc(opts[pick][0]), "me");
+        if (!(await typing(id))) return;
+        add(opts[pick][1], "s");
+      }
+    }
+    if (id === runId) $("replies").innerHTML = `<span class="note">Scripted example · synthetic data. Pick another moment, or Replay.</span>`;
+  }
+  $("trypick").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; tryRole = b.dataset.r; tryIdx = 0; renderTryPick(); run(); });
+  $("scen").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; tryIdx = +b.dataset.i; renderTryPick(); run(); });
+  $("replay").addEventListener("click", run);
+
+  /* ================= A day toggle ================= */
+  document.querySelector(".daytoggle").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mode]"); if (!b) return;
+    document.querySelectorAll(".daytoggle button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    $("daylist").className = "day" + (b.dataset.mode === "both" ? "" : " only-" + b.dataset.mode);
+  });
+
+  /* ================= Roadmap ================= */
+  const PHASES = [
+    { n: 0, name: "HR assistant", st: "live", stl: "Live", ships: "Policy answers for every employee: leave, attendance, reimbursement.", built: "The trust and daily habit every later phase builds on.", needs: "In place." },
+    { n: 1, name: "Business companion", st: "prop", stl: "Proposed", ships: "Daily brief, intelligent alerts, KPI digest and Ask Sudha for the sales hierarchy.", built: "Feeds from data already logged; role-based access so people see only their span.", needs: "Activity and KPI feeds; agreement on who sees names." },
+    { n: 2, name: "Trainer", st: "prop", stl: "Proposed", ships: "Product lessons, quizzes and soft-skill role-play inside the same conversation.", built: "A library of approved product content and practice scenarios.", needs: "Approved product content; training team review of every lesson." },
+    { n: 3, name: "Coach and career path", st: "prop", stl: "Proposed", ships: "Performance coaching, skill-gap tracking and a personal path to the next role.", built: "Each role's criteria written down; progress tracked privately for the employee.", needs: "A role competency framework from HR; performance data." },
+    { n: 4, name: "Every employee, every channel", st: "later", stl: "Later", ships: "Beyond sales to every department; WhatsApp and voice for people away from a desk.", built: "The same companion, extended to new roles and channels.", needs: "Results from phases 1 to 3." },
+  ];
+  let phase = 1;
+  function renderPhases() {
+    $("phases").innerHTML = PHASES.map((p) => `<button type="button" role="tab" aria-selected="${p.n === phase}" data-p="${p.n}" class="${p.st}"><span class="pt">${p.n}</span><b>${p.name}</b><span class="chip ${p.st}">${p.stl}</span></button>`).join("");
+    const p = PHASES[phase];
+    $("phase-detail").innerHTML = `<div class="pd-steps">${PHASES.map((x) => `<i class="${x.n <= phase ? "on" : ""}"></i>`).join("")}</div>
+      <div class="eyebrow">Phase ${p.n} · ${p.stl}</div><h2 class="display d-l">${p.name}</h2>
+      <div class="pd-grid"><div><h4>What ships</h4><p>${p.ships}</p></div><div><h4>What gets built</h4><p>${p.built}</p></div><div><h4>What it needs</h4><p>${p.needs}</p></div></div>`;
+  }
+  $("phases").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) { phase = +b.dataset.p; renderPhases(); } });
+  renderPhases();
+
+  /* ================= Page show hooks ================= */
+  function onShow(id) {
+    if (id === "overview") requestAnimationFrame(draw);
+    else stop();
+    if (id === "try") { renderTryPick(); run(); }
+    else runId++;
+  }
+
+  paint();
+  route();
+})();
+</script>
+
+</body>
+</html>

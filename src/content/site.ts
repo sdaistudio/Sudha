@@ -15,6 +15,7 @@ export const NAV = [
   { id: 'workday', label: 'Your Workday' },
   { id: 'roadmap', label: 'Roadmap' },
   { id: 'trust', label: 'Trust' },
+  { id: 'vision', label: 'The Vision', href: asset('vision/') },
 ] as const
 
 export const HERO = {

@@ -56,7 +56,7 @@ export function Nav() {
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <li key={n.id}>
-              <a href={`#${n.id}`} className="rounded-full px-3 py-2 text-sm text-navy/80 transition-colors hover:text-navy hover:bg-ivory-deep">
+              <a href={'href' in n ? n.href : `#${n.id}`} className="rounded-full px-3 py-2 text-sm text-navy/80 transition-colors hover:text-navy hover:bg-ivory-deep">
                 {n.label}
               </a>
             </li>
@@ -91,7 +91,7 @@ export function Nav() {
           <ul className="container-x divide-y divide-line py-4">
             {NAV.map((n) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} onClick={() => setOpen(false)} className="display block py-4 text-3xl text-navy">
+                <a href={'href' in n ? n.href : `#${n.id}`} onClick={() => setOpen(false)} className="display block py-4 text-3xl text-navy">
                   {n.label}
                 </a>
               </li>
